@@ -1,0 +1,41 @@
+package db
+
+import (
+	"os"
+	"Celegram/models"
+	"fmt"
+
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
+	glogger "gorm.io/gorm/logger"
+)
+
+var dsn = os.Getenv("CELEGRAM_DATABASE_URL")
+var db *gorm.DB
+var db_err error
+
+func Init() {
+	db, db_err = gorm.Open(postgres.Open(dsn), &gorm.Config{
+
+		Logger: glogger.Default.LogMode(glogger.Silent),
+	})
+	if db_err != nil {
+		panic("failed to connect database")
+	}
+	fmt.Println("DB Connected Succesfuly")
+	err := db.AutoMigrate(&models.User{}, &models.Contact{}, &models.Group{}, &models.Channel{}, &models.Chat{}, &models.Message{})
+
+	if err != nil {
+		fmt.Println("Basket Migration Failed")
+		panic(err.Error())
+	}
+
+}
+func Close() {
+	dbInstance, _ := db.DB()
+	dbInstance.Close()
+}
+
+func DB() *gorm.DB {
+	return db
+}
