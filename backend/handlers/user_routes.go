@@ -31,10 +31,10 @@ func getUserIDFromContext(c echo.Context) (uint, error) {
 /*                                 Main Router                                */
 /* -------------------------------------------------------------------------- */
 
-func UserRouter(router *echo.Echo) {
+func UserRouter(router *echo.Group) {
 
 	users_group := router.Group("/users")
-
+	
 	users_group.Use(middlewares.JWTMiddleware)
 
 	users_group.GET("/:user_id", getUser)

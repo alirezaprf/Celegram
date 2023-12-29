@@ -24,7 +24,7 @@ func getContactIDFromParams(c echo.Context) uint {
 /* -------------------------------------------------------------------------- */
 /*                                   Router                                   */
 /* -------------------------------------------------------------------------- */
-func ContactsRouter(router *echo.Echo) {
+func ContactsRouter(router *echo.Group) {
 
 	contacts_group := router.Group("/users/:user_id/contacts")
 

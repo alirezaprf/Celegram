@@ -12,7 +12,7 @@ import (
 	"github.com/labstack/echo/v4"
 )
 
-func AuthRouter(router *echo.Echo) {
+func AuthRouter(router *echo.Group) {
 
 	router.POST("/login", login)
 	router.POST("/register", register)
@@ -36,8 +36,12 @@ func login(c echo.Context) error {
 	password := c.FormValue("password")
 	user := new(models.User)
 	// Throws unauthorized error
-	if valid, err := db.ValidateUser(username, password, user); !valid || err != nil {
-		return echo.ErrUnauthorized
+	valid, err := db.ValidateUser(username, password, user)
+	if !valid && err != nil {
+		return c.String(http.StatusUnauthorized, "NotFound")
+	}
+	if !valid && err == nil {
+		return c.String(http.StatusUnauthorized, "Wrong Password")
 	}
 
 	// Set custom claims

@@ -10,7 +10,7 @@ import (
 	"github.com/labstack/echo/v4"
 )
 
-func ChatsRouter(router *echo.Echo) {
+func ChatsRouter(router *echo.Group) {
 
 	chats_group := router.Group("/chats")
 
