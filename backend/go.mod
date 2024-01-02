@@ -3,9 +3,8 @@ module Celegram
 go 1.21.0
 
 require (
-	github.com/golang-jwt/jwt/v4 v4.5.0
 	github.com/golang-jwt/jwt/v5 v5.2.0
-	github.com/labstack/echo v3.3.10+incompatible
+	github.com/gorilla/websocket v1.5.1
 	github.com/labstack/echo-jwt/v4 v4.2.0
 	github.com/labstack/echo/v4 v4.11.4
 	golang.org/x/crypto v0.17.0
