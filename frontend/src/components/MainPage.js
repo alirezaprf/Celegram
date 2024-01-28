@@ -1,0 +1,18 @@
+import React from 'react';
+import LeftSide from './LeftSide';
+import ChatPage from './ChatPage';
+
+const MainPage = () => {
+    return (
+        <div className="flex h-screen">
+            <div className="w-1/5 h-full border border-gray-400">
+                <LeftSide />
+            </div>
+            <div className="w-4/5 h-full border border-gray-400">
+                <ChatPage />
+            </div>
+        </div>
+    );
+}
+
+export default MainPage;
