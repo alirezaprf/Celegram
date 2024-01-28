@@ -1,10 +1,14 @@
 import React from 'react';
+import ProfileBar from './ProfileBar';
+import ChatsHistory from './ChatsHistory';
+import SendMessage from './SendMessage';
 
 const ChatPage = () => {
     return (
-        <div>
-            <h2>Chat Page Component</h2>
-            <p>This is the chat page content</p>
+        <div className="h-full flex flex-col">
+            <ProfileBar />
+            <ChatsHistory />
+            <SendMessage />
         </div>
     );
 }
