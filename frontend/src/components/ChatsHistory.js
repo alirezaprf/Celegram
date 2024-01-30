@@ -1,54 +1,211 @@
-import React from 'react';
-import ChatMessage from './ChatMessage';
+import React from "react";
+import ChatMessage from "./ChatMessage";
+import { useSelectedItem } from "../SelectedItemContext";
 
 const ChatHistory = () => {
-    // Dummy data
-    const dummyData = [
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true },
-        { message: "Hello!", isMyMessage: false },
-        { message: "Hi there!", isMyMessage: true },
-        { message: "How are you?", isMyMessage: false },
-        { message: "I'm good, thanks!", isMyMessage: true }
-    ];
+	const { selectedItem } = useSelectedItem();
+	let chatData = []
+	if (selectedItem !== null) {
+		chatData = [
+			{
+				id: selectedItem.id,
+				message: "Hello!",
+				isMyMessage: false,
+				senderName: selectedItem.name , 
+				time: "10:00 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "How are you?",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:10 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "I'm good, thanks!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:15 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hello!",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:00 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "How are you?",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:10 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "I'm good, thanks!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:15 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hello!",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:00 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "How are you?",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:10 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "I'm good, thanks!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:15 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hello!",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:00 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "How are you?",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:10 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "I'm good, thanks!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:15 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hello!",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:00 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "How are you?",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:10 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "I'm good, thanks!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:15 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hello!",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:00 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "Hi there!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:05 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "How are you?",
+				isMyMessage: false,
+				senderName: selectedItem.name,
+				time: "10:10 AM",
+			},
+			{
+				id: selectedItem.id,
+				message: "I'm good, thanks!",
+				isMyMessage: true,
+				senderName: "You",
+				time: "10:15 AM",
+			},
+		];
+	}
 
-    return (
-        <div className="h-full overflow-auto">
-            {dummyData.map((chat, index) => (
-                <ChatMessage key={index} message={chat.message} isMyMessage={chat.isMyMessage} />
-            ))}
-        </div>
-    );
+	return (
+		<div className="h-full overflow-auto">
+			{chatData.map((chat, index) => (
+				<ChatMessage
+					key={index}
+					id={index}
+					message={chat.message}
+					isMyMessage={chat.isMyMessage}
+					senderName={chat.senderName}
+					time={chat.time}
+				/>
+			))}
+		</div>
+	);
 };
 
 export default ChatHistory;

@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import LeftSide from './LeftSide';
 import ChatPage from './ChatPage';
 
+
 const MainPage = () => {
+    
     return (
         <div className="flex h-screen">
             <div className="w-1/5 h-full border rounded border-gray-400">

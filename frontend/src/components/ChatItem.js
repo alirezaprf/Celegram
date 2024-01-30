@@ -1,17 +1,22 @@
 import React from 'react';
+import { useSelectedItem } from '../SelectedItemContext';
+import renderProfilePhoto from "./renderProfile"
 
-const ChatItem = ({ photoUrl, name, latestMessage }) => {
-    const renderProfilePhoto = () => {
-        if (photoUrl) {
-            return <img src={photoUrl} alt="Profile" className="w-10 h-10 rounded-full" />;
-        } else {
-            return <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">{name.charAt(0)}</div>;
-        }
+const ChatItem = ({ id, photoUrl, name, latestMessage }) => {
+    const { selectedItem, setSelectedItem } = useSelectedItem();
+
+    const handleClick = () => {
+        setSelectedItem({ id, photoUrl, name, latestMessage });
+        console.log(id , name)
     };
 
+    
+
+    const style = selectedItem && selectedItem.id === id ? "bg-blue-300" : "hover:bg-blue-100";
+
     return (
-        <div className="flex items-center p-2 cursor-pointer hover:bg-blue-100">
-            {renderProfilePhoto()}
+        <div className={`flex items-center p-2 cursor-pointer ${style}`} onClick={handleClick}>
+            {renderProfilePhoto(name  , photoUrl)}
             <div className="ml-3">
                 <div className="font-bold">{name}</div>
                 <div>{latestMessage.slice(0, 20)}</div>

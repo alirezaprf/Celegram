@@ -1,13 +1,13 @@
-import MainPage from "./components/MainPage";
+import React from 'react';
+import MainPage from './components/MainPage';
+import { SelectedItemProvider } from './SelectedItemContext';
 
-
-function App() {
-  return (
-    <>
-    <MainPage />
-    </>
-  );
-  
-}
+const App = () => {
+    return (
+        <SelectedItemProvider>
+            <MainPage />
+        </SelectedItemProvider>
+    );
+};
 
 export default App;

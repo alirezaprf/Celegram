@@ -7,8 +7,6 @@ const LeftSide = () => {
 	return (
 		<div className="w-full h-full flex flex-col" >
 			<div className="flex-1 bg-gray-300">
-
-                <p>Chat List </p>
 				<LeftList />
             </div>
 			<div className="h-1/10 ">

@@ -10,11 +10,15 @@ const LeftList = () => {
     ];
 
     return (
-        <div>
-            {dummyData.map((chat, index) => (
-                <ChatItem key={index} photoUrl={chat.photoUrl} name={chat.name} latestMessage={chat.latestMessage} />
-            ))}
-        </div>
+        <>
+            {dummyData.length === 0 ? (
+                <p className="flex justify-center items-center h-full bold">No Chat</p>
+            ) : (
+                dummyData.map((chat, index) => (
+                    <ChatItem id={index}  key={index} photoUrl={chat.photoUrl} name={chat.name} latestMessage={chat.latestMessage} />
+                ))
+            )}
+        </>
     );
 };
 
