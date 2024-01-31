@@ -1,9 +1,16 @@
-import React from 'react';
-import { useSelectedItem } from '../SelectedItemContext';
+import React, { useState } from 'react';
+// import { useSelectedItem } from '../SelectedItemContext';
+
+import { useOutletContext } from '../OutletContext';
+
 import renderProfilePhoto from "./renderProfile"
 
 const ChatItem = ({ id, photoUrl, name, latestMessage }) => {
-    const { selectedItem, setSelectedItem } = useSelectedItem();
+    const { selectedItem, setSelectedItem } = useOutletContext();
+    // const { selectedItem, setSelectedItem } = useSelectedItem();
+    // const [selectedItem, setSelectedItem] = useOutletContext();
+    
+    
 
     const handleClick = () => {
         setSelectedItem({ id, photoUrl, name, latestMessage });

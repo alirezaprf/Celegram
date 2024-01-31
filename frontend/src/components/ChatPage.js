@@ -2,13 +2,13 @@ import React from 'react';
 import ProfileBar from './ProfileBar';
 import ChatsHistory from './ChatsHistory';
 import SendMessage from './SendMessage';
-import { useSelectedItem } from '../SelectedItemContext';
+import { useOutletContext } from '../OutletContext';
 
 
 const ChatPage = () => {
     
-    const { selectedItem } = useSelectedItem();
-
+    // const [selectedItem, setSelectedItem] = useOutletContext();
+    const { selectedItem, setSelectedItem } = useOutletContext();
     return (
         <div className="h-full flex flex-col">
             <ProfileBar />

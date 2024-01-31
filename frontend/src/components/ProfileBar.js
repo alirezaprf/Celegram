@@ -1,10 +1,9 @@
 import React from "react";
 import renderProfilePhoto from "./renderProfile";
-import { useSelectedItem } from "../SelectedItemContext";
-
+import { useOutletContext } from "../OutletContext";
 const ProfileBar = () => {
-	const { selectedItem } = useSelectedItem();
-
+	// const { selectedItem } = useSelectedItem();
+	const { selectedItem, setSelectedItem } = useOutletContext();
 	return (
 		<div className="h-16 bg-gray-300 flex items-center pl-4">
 			{selectedItem!==null && (

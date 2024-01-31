@@ -1,13 +1,16 @@
 import React from 'react';
-import MainPage from './components/MainPage';
-import { SelectedItemProvider } from './SelectedItemContext';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { OutletProvider } from './OutletContext';
+import AppRouter from './AppRouter'; // Your main router component
 
 const App = () => {
-    return (
-        <SelectedItemProvider>
-            <MainPage />
-        </SelectedItemProvider>
-    );
+  return (
+    <Router>
+      <OutletProvider>
+        <AppRouter />
+      </OutletProvider>
+    </Router>
+  );
 };
 
 export default App;
