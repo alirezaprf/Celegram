@@ -1,14 +1,19 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useOutletContext } from "../OutletContext";
+
+
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const { setIsLoggedIn } = useOutletContext();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     // Add your login logic here
     console.log('Logging in...');
+    setIsLoggedIn(true)  
   };
 
   return (

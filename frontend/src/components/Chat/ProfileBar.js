@@ -3,7 +3,8 @@ import renderProfilePhoto from "../renderProfile";
 import { useOutletContext } from "./../../OutletContext"
 const ProfileBar = () => {
 	// const { selectedItem } = useSelectedItem();
-	const { selectedItem, setSelectedItem } = useOutletContext();
+	// const { selectedItem, setSelectedItem } = useOutletContext();
+	const { selectedItem } = useOutletContext();
 	return (
 		<div className="h-16 bg-gray-300 flex items-center pl-4">
 			{selectedItem!==null && (
