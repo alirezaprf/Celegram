@@ -2,37 +2,60 @@ import React, { useState } from "react";
 import { IoChatbubbleEllipsesSharp } from "react-icons/io5";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineGroupAdd } from "react-icons/md";
+import NewContactDialogue from "./AddContactDialogue";
 
+const ChooseBar = ({ menu, setMenu }) => {
+  const [isDialogueOpen, setIsDialogueOpen] = useState(false);
 
-const ChooseBar = () => {
-    const [selected, setSelected] = useState(null);
+  const handleButtonClick = (name) => {
+    if (name === "new_contact") {
+      setIsDialogueOpen(true);
+    } else {
+      setMenu(name);
+    }
+  };
 
-    const handleButtonClick = (color) => {
-        setSelected(color);
-    };
+  const handleCloseDialogue = () => {
+    setIsDialogueOpen(false);
+  };
 
-    return (
-        <div className="flex justify-between items-center bg-white p-2">
-            <button
-                className={`p-3 rounded-full ${selected === 'yellow' ? 'bg-yellow-300' : ''}`}
-                onClick={() => handleButtonClick('yellow')}
-            >
-                <CgProfile className="text-2xl" />
-            </button>
-            <button
-                className={`p-3 rounded-full ${selected === 'red' ? 'bg-blue-300' : ''}`}
-                onClick={() => handleButtonClick('red')}
-            >
-                <IoChatbubbleEllipsesSharp className="text-2xl" />
-            </button>
-            <button
-                className={`p-3 rounded-full ${selected === 'green' ? 'bg-green-300' : ''}`}
-                onClick={() => handleButtonClick('green')}
-            >
-                <MdOutlineGroupAdd className="text-2xl" />
-            </button>
-        </div>
-    );
+  return (
+    <div className="flex justify-between items-center bg-white p-2">
+      <button
+        className={`p-2 rounded-full ${
+          menu === "contacts" ? "bg-yellow-300" : ""
+        }`}
+        onClick={() => handleButtonClick("contacts")}
+      >
+        <CgProfile className="text-5xl" />
+      </button>
+      <button
+        className={`p-2 rounded-full ${
+          menu === "chats" ? "bg-blue-300" : ""
+        }`}
+        onClick={() => handleButtonClick("chats")}
+      >
+        <IoChatbubbleEllipsesSharp className="text-5xl" />
+      </button>
+      <button
+        className={`p-2 rounded-full ${
+          menu === "new_contact" ? "bg-green-300" : ""
+        }`}
+        onClick={() => handleButtonClick("new_contact")}
+      >
+        <MdOutlineGroupAdd className="text-5xl" />
+      </button>
+      {isDialogueOpen && (
+        <NewContactDialogue
+          onClose={handleCloseDialogue}
+          onSubmit={(data) => {
+            console.log("Submitting new contact data:", data);
+            // You can perform API call here to submit new contact data
+          }}
+        />
+      )}
+    </div>
+  );
 };
 
 export default ChooseBar;
