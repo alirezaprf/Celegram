@@ -1,6 +1,6 @@
 import React from "react";
-import renderProfilePhoto from "./renderProfile";
-import { useOutletContext } from "../OutletContext";
+import renderProfilePhoto from "../renderProfile";
+import { useOutletContext } from "./../../OutletContext"
 const ProfileBar = () => {
 	// const { selectedItem } = useSelectedItem();
 	const { selectedItem, setSelectedItem } = useOutletContext();

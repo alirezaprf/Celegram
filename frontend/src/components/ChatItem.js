@@ -14,7 +14,6 @@ const ChatItem = ({ id, photoUrl, name, latestMessage }) => {
 
     const handleClick = () => {
         setSelectedItem({ id, photoUrl, name, latestMessage });
-        console.log(id , name)
     };
 
     

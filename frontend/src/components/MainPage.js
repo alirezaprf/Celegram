@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import LeftSide from './LeftSide';
-import ChatPage from './ChatPage';
+import ChatPage from './Chat/ChatPage';
 
 
 const MainPage = () => {

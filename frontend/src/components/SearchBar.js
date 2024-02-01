@@ -1,12 +1,21 @@
 import React from "react";
 
-const SearchBar = () => {
+const SearchBar = ({setListItems}) => {
+    
     return (
         <div className="bg-white rounded-md p-2 flex items-center">
             <input
                 type="text"
                 className="border border-gray-300 p-1 rounded-md w-full focus:outline-none"
                 placeholder="Search..."
+                onChange={() => {
+                    const randomInt = Math.floor(Math.random() * 10);
+                    setListItems(items => {
+                        return [...items , 
+                            { photoUrl: 'profile.svg', name: '#' + randomInt, latestMessage: '' }
+                        ]
+                    } )
+                }}
             />
             
         </div>
