@@ -2,35 +2,20 @@ import React, { useEffect, useState } from "react";
 import ChooseBar from "./ChooseBar";
 import SearchBar from "./SearchBar";
 import LeftList from "./LeftList";
-
-const items = [
-	{ photoUrl: "", name: "John Doe", latestMessage: "Hello, how are you?" },
-	{ photoUrl: "profile.svg", name: "Alice Smith", latestMessage: "Hey there!" },
-	{
-		photoUrl: "profile.svg",
-		name: "hasan kachal",
-		latestMessage: "Hey there!",
-	},
-	{ photoUrl: "profile.svg", name: "ali rezaaa", latestMessage: "Hey there!" },
-	{ photoUrl: "profile.svg", name: "user bad", latestMessage: "Hey there!" },
-	// Add more dummy data as needed
-];
-const contacts = [
-	{ photoUrl: "", name: "Contact ", latestMessage: "Hello, how are you?" },
-	{ photoUrl: "", name: "Contanct 2 ", latestMessage: "sdsd!" },
-	// Add more dummy data as needed
-];
+import * as api from "../ApisHandler"
 
 const LeftSide = () => {
-	const [listItems, setListItems] = useState(items);
+	const [listItems, setListItems] = useState([]);
 	const [menu, setMenu] = useState("chats");
 	// const [contacts , setContacts ] = useState()
 
 	useEffect(() => {
 		// setListItems(items)
 		if (menu === "chats") {
+			const items = api.getUserChats()
 			setListItems(items);
 		} else if (menu === "contacts") {
+			const contacts = api.getUserContacts()
 			setListItems(contacts);
 		}
 	}, [menu]);
