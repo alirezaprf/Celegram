@@ -4,6 +4,7 @@ import MainPage from "./components/MainPage"; // Your main page component
 import LoginPage from "./components/LoginPage"; // Your login page component
 import SignUpPage from "./components/Signup"; // Your login page component
 import { useOutletContext } from "./OutletContext";
+import * as api from "./ApisHandler"
 
 const AppRouter = () => {
 	const { isLoggedIn, setIsLoggedIn } = useOutletContext();
@@ -14,12 +15,7 @@ const AppRouter = () => {
 			console.log("!! TOKEN CHECK !!");
 			try {
 				// Perform API call to check token validity
-				const response = await fetch("/api/check-token-validity", {
-					method: "GET",
-					headers: {
-						Authorization: `Bearer ${localStorage.getItem("jwtToken")}`,
-					},
-				});
+				const response = await api.checkToken();
 
 				if (response.ok) {
 					setIsLoggedIn(true);

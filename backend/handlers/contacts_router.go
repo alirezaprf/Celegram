@@ -4,6 +4,7 @@ import (
 	"Celegram/db"
 	"Celegram/middlewares"
 	"Celegram/models"
+	"fmt"
 	"net/http"
 	"strconv"
 
@@ -26,13 +27,13 @@ func getContactIDFromParams(c echo.Context) uint {
 /* -------------------------------------------------------------------------- */
 func ContactsRouter(router *echo.Group) {
 
-	contacts_group := router.Group("/users/:user_id/contacts")
+	contacts_group := router.Group("/users/contacts/")
 
 	contacts_group.Use(middlewares.JWTMiddleware)
 
 	contacts_group.GET("", getUserContacts)
 	contacts_group.POST("", addContact)
-	contacts_group.DELETE("/:contact_id", deleteContact)
+	contacts_group.DELETE(":contact_id", deleteContact)
 
 }
 
@@ -63,6 +64,7 @@ func addContact(c echo.Context) error {
 	if err := c.Bind(&contact); err != nil {
 		return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request payload"})
 	}
+	contact.UserID = userID
 
 	// Check if the contact exists
 	var existingContact models.Contact
@@ -72,6 +74,7 @@ func addContact(c echo.Context) error {
 
 	// Create the contact
 	if err := db.DB().Create(&contact).Error; err != nil {
+		fmt.Println(err.Error())
 		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to add contact"})
 	}
 

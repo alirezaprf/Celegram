@@ -6,14 +6,14 @@ import (
 )
 
 type User struct {
-	ID        uint `gorm:"primaryKey"`
-	FirstName string
-	LastName  string
-	Phone     string `gorm:"unique"`
-	Username  string `gorm:"unique"`
-	Password  string
-	Image     string `gorm:"unique"`
-	Bio       string
+	ID        uint   `gorm:"primaryKey" json:"-"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
+	Phone     string `gorm:"unique" json:"phone"`
+	Username  string `gorm:"unique" json:"username"`
+	Password  string `json:"-"`
+	Image     string `gorm:"unique" json:"image"`
+	Bio       string `json:"bio"`
 }
 
 // BeforeSave is a GORM hook that is called before saving a record.

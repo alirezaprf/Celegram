@@ -16,11 +16,11 @@ func ChatsRouter(router *echo.Group) {
 
 	chats_group.Use(middlewares.JWTMiddleware)
 
-	router.POST("", createChat)
-	router.GET("", getChats)
-	router.GET("/:chat_id", getChat)
-	router.DELETE("/:chat_id", deleteChat)
-	router.DELETE("/:chat_id/messages/:message_id", deleteMessage)
+	chats_group.POST("", createChat)
+	chats_group.GET("", getChats)
+	chats_group.GET("/:chat_id", getChat)
+	chats_group.DELETE("/:chat_id", deleteChat)
+	chats_group.DELETE("/:chat_id/messages/:message_id", deleteMessage)
 }
 
 // Define handlers here

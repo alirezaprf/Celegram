@@ -34,13 +34,14 @@ func getUserIDFromContext(c echo.Context) (uint, error) {
 func UserRouter(router *echo.Group) {
 
 	users_group := router.Group("/users")
-	
+
 	users_group.Use(middlewares.JWTMiddleware)
 
-	users_group.GET("/:user_id", getUser)
-	users_group.PATCH("/:user_id", updateUser)
-	users_group.DELETE("/:user_id", deleteUser)
-	users_group.GET("", searchUsers)
+	users_group.GET("/checktoken", checkToken)
+	users_group.GET("/", getUser)
+	users_group.PATCH("/", updateUser)
+	users_group.DELETE("/", deleteUser)
+	users_group.GET("/search", searchUsers)
 }
 
 /* -------------------------------------------------------------------------- */
@@ -64,22 +65,36 @@ func getUser(c echo.Context) error {
 }
 
 func updateUser(c echo.Context) error {
+	// Get user ID from context
 	userID, err := getUserIDFromContext(c)
 	if err != nil {
 		return c.NoContent(http.StatusUnauthorized)
 	}
-	user := models.User{
-		ID: userID,
-	}
+
+	// Find the user by ID
+	var user models.User
 	if err := db.DB().First(&user, userID).Error; err != nil {
 		return c.JSON(http.StatusNotFound, map[string]string{"error": "User not found"})
 	}
 
-	if err := c.Bind(&user); err != nil {
+	// Create a struct to hold only the fields allowed to be updated
+	updateData := struct {
+		FirstName string `json:"first_name"`
+		LastName  string `json:"last_name"`
+		Bio       string `json:"bio"`
+	}{}
+
+	// Bind request body to the updateData struct
+	if err := c.Bind(&updateData); err != nil {
 		return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request payload"})
 	}
 
-	// Update the user
+	// Update only the allowed fields
+	user.FirstName = updateData.FirstName
+	user.LastName = updateData.LastName
+	user.Bio = updateData.Bio
+
+	// Save the updated user
 	db.DB().Save(&user)
 
 	return c.JSON(http.StatusOK, user)
@@ -100,7 +115,7 @@ func deleteUser(c echo.Context) error {
 }
 
 func searchUsers(c echo.Context) error {
-	keyword := c.QueryParam("keyword")
+	keyword := c.QueryParam("username")
 
 	var users []models.User
 	if err := db.DB().Where("username LIKE ?", "%"+keyword+"%").Find(&users).Error; err != nil {
@@ -108,4 +123,12 @@ func searchUsers(c echo.Context) error {
 	}
 
 	return c.JSON(http.StatusOK, users)
+}
+func checkToken(c echo.Context) error {
+	_, err := getUserIDFromContext(c)
+	if err != nil {
+		return c.NoContent(http.StatusUnauthorized)
+	}
+
+	return c.String(http.StatusOK, "")
 }
