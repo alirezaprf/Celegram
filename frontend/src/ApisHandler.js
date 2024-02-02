@@ -31,14 +31,22 @@ export function getUserContacts() {
 	return contacts;
 }
 
+function setTokenCookie(token) {
+	const expirationDate = new Date(); // You can set an expiration date if needed
+	expirationDate.setHours(expirationDate.getHours() + 24); // Example: Expires in 1 hour
+
+	document.cookie = `Bearer=${token}; expires=${expirationDate.toUTCString()}; path=/`;
+}
+
 export async function login(username, password) {
 	try {
+		const formData = new FormData();
+		formData.append("username", username);
+		formData.append("password", password);
+
 		const response = await fetch(base_url + "login", {
 			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-			},
-			body: JSON.stringify({ username, password }),
+			body: formData,
 		});
 
 		if (response.ok) {
@@ -47,7 +55,10 @@ export async function login(username, password) {
 			const token = data.token;
 
 			// Set the JWT token to Auth Bearer cookie
-			document.cookie = `Bearer=${token}; Secure; HttpOnly; SameSite=Strict`;
+			// document.cookie = `Bearer=${token}; Secure; HttpOnly; SameSite=Strict`;
+			setTokenCookie(token);
+			console.log("token :", token);
+			console.log("cookie :", document.cookie);
 
 			// Set security flags (example)
 			localStorage.setItem("isLoggedIn", true);
@@ -64,34 +75,39 @@ export async function login(username, password) {
 }
 export async function checkToken() {
 	try {
-	  const response = await fetch(base_url + "users/checktoken", {
-		method: "GET",
-		headers: {
-		  Authorization: `Bearer ${getTokenFromCookie()}`, // Get token from cookie
-		},
-	  });
-  
-	  if (response.status === 200) {
-		return true; // Token is valid
-	  } else if (response.status === 401) {
-		return false; // Token is invalid
-	  } else {
-		throw new Error(`Unexpected response status: ${response.status}`);
-	  }
+		const response = await fetch(base_url + "users/checktoken", {
+			method: "GET",
+			headers: {
+				Authorization: `Bearer ${getTokenFromCookie()}`, // Get token from cookie
+			},
+		});
+
+		if (response.status === 200) {
+			return true; // Token is valid
+		} else if (response.status === 401) {
+			return false; // Token is invalid
+		} else {
+			throw new Error(`Unexpected response status: ${response.status}`);
+		}
 	} catch (error) {
-	  console.error("Error checking token:", error);
-	  return false;
+		console.error("Error checking token:", error);
+		return false;
 	}
-  }
-  
-  // Function to get token from cookie
-  function getTokenFromCookie() {
+}
+
+// Function to get token from cookie
+function getTokenFromCookie() {
 	const cookies = document.cookie.split(";").map((cookie) => cookie.trim());
 	for (const cookie of cookies) {
-	  const [name, value] = cookie.split("=");
-	  if (name.trim() === "Bearer") {
-		return value;
-	  }
+		const [name, value] = cookie.split("=");
+		if (name.trim() === "Bearer") {
+			return value;
+		}
 	}
 	return null;
+}
+export function logOut() {
+	// Set the Bearer cookie's expiration date to a date in the past
+	setTokenCookie("")
   }
+  

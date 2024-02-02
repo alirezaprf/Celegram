@@ -6,6 +6,7 @@ import { RiContactsBookFill } from "react-icons/ri";
 import { CiLogout } from "react-icons/ci";
 import { useOutletContext } from "../OutletContext";
 import NewContactDialogue from "./AddContactDialogue";
+import * as api from "../ApisHandler"
 
 const ChooseBar = ({ menu, setMenu }) => {
 	const [isDialogueOpen, setIsDialogueOpen] = useState(false);
@@ -15,6 +16,7 @@ const ChooseBar = ({ menu, setMenu }) => {
 			setIsDialogueOpen(true);
 		} else if (name === "profile") {
 		} else if (name === "logout") {
+			api.logOut()
 			setIsLoggedIn(false);
 		} else {
 			setMenu(name);

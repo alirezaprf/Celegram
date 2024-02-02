@@ -17,7 +17,7 @@ const AppRouter = () => {
 				// Perform API call to check token validity
 				const response = await api.checkToken();
 
-				if (response.ok) {
+				if (response) {
 					setIsLoggedIn(true);
 				}
 			} catch (error) {
