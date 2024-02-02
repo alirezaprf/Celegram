@@ -77,9 +77,7 @@ export async function checkToken() {
 	try {
 		const response = await fetch(base_url + "users/checktoken", {
 			method: "GET",
-			headers: {
-				Authorization: `Bearer ${getTokenFromCookie()}`, // Get token from cookie
-			},
+			headers: getAuthHeader(),
 		});
 
 		if (response.status === 200) {
@@ -94,7 +92,11 @@ export async function checkToken() {
 		return false;
 	}
 }
-
+function getAuthHeader() {
+	return {
+		Authorization: `Bearer ${getTokenFromCookie()}`, // Get token from cookie
+	};
+}
 // Function to get token from cookie
 function getTokenFromCookie() {
 	const cookies = document.cookie.split(";").map((cookie) => cookie.trim());
@@ -108,6 +110,56 @@ function getTokenFromCookie() {
 }
 export function logOut() {
 	// Set the Bearer cookie's expiration date to a date in the past
-	setTokenCookie("")
-  }
-  
+	setTokenCookie("");
+}
+
+export async function register(userData) {
+	try {
+		const formData = new FormData();
+		formData.append("username", userData.username);
+		formData.append("email", userData.email);
+		formData.append("password", userData.password);
+		formData.append("firstname", userData.firstName);
+		formData.append("lastname", userData.lastName);
+		formData.append("bio", userData.bio);
+		formData.append("phonenumber", userData.phoneNumber);
+		formData.append("image", userData.imageFile);
+
+		const response = await fetch(base_url + "register", {
+			method: "POST",
+			body: formData,
+		});
+
+		if (response.ok) {
+			console.log("Registration successful");
+			return true;
+		} else {
+			throw new Error("Registration failed");
+		}
+	} catch (error) {
+		console.error("Error registering:", error);
+		return false;
+	}
+}
+export async function getUser() {
+	try {
+		const response = await fetch(base_url + "users/", {
+			method: "GET",
+			headers: getAuthHeader(),
+		});
+
+		if (!response.ok) {
+			throw new Error("Failed to fetch user data");
+		}
+
+		const data = await response.json();
+		return data;
+	} catch (error) {
+		console.error("Error fetching user data:", error);
+		throw error;
+	}
+}
+
+export async function updateUser(){
+	
+}

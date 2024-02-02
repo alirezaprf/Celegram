@@ -16,7 +16,7 @@ func ChatsRouter(router *echo.Group) {
 
 	chats_group.Use(middlewares.JWTMiddleware)
 
-	chats_group.POST("", createChat)
+	chats_group.POST("/:chat_id", createChat)
 	chats_group.GET("", getChats)
 	chats_group.GET("/:chat_id", getChat)
 	chats_group.DELETE("/:chat_id", deleteChat)
@@ -26,10 +26,13 @@ func ChatsRouter(router *echo.Group) {
 // Define handlers here
 
 func createChat(c echo.Context) error {
+	userId, _ := getUserIDFromContext(c)
+	chatId := getChatIDFromParams(c)
+
 	var chat models.Chat
-	if err := c.Bind(&chat); err != nil {
-		return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request payload"})
-	}
+
+	chat.UserA = min(userId, chatId)
+	chat.UserB = max(userId, chatId)
 
 	// Create the chat
 	if err := db.DB().Create(&chat).Error; err != nil {

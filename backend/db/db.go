@@ -30,6 +30,8 @@ func Init() {
 		panic(err.Error())
 	}
 
+	_ = db.Exec("ALTER TABLE chats ADD CONSTRAINT unique_user_combination UNIQUE (user_a, user_b)")
+
 }
 func Close() {
 	dbInstance, _ := db.DB()

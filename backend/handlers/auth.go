@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -30,21 +31,28 @@ func register(c echo.Context) error {
 	lastname := c.FormValue("lastname")
 	phone := c.FormValue("phonenumber")
 	imageFile, err := c.FormFile("image")
-
-	bio := c.FormValue("image")
-
-	// fmt.Println(imagepath)
+	bio := c.FormValue("bio")
 
 	if len(username) == 0 || len(password) == 0 || len(firstname) == 0 || len(lastname) == 0 || len(phone) == 0 {
-		return c.String(http.StatusBadRequest, "fill all values")
+		return c.String(http.StatusBadRequest, "Fill all values")
 	}
 
 	if err != nil {
 		fmt.Println(err.Error())
-		return c.String(http.StatusBadRequest, "Something Wrong with the file")
+		return c.String(http.StatusBadRequest, "Something wrong with the file")
 	}
 
-	filename := uuid.New().String()
+	// Get the file extension
+	extension := filepath.Ext(imageFile.Filename)
+	validExtensions := map[string]bool{".jpg": true, ".jpeg": true, ".png": true}
+
+	// Check if the file extension is valid
+	if !validExtensions[extension] {
+		return c.String(http.StatusBadRequest, "Invalid file type. Supported types are jpg, jpeg, png")
+	}
+
+	// Generate a unique filename with the original file extension
+	filename := uuid.New().String() + extension
 
 	// Source
 	src, err := imageFile.Open()
@@ -78,7 +86,7 @@ func register(c echo.Context) error {
 		fmt.Println(err.Error())
 		return c.String(http.StatusConflict, "User already exists")
 	}
-	return c.String(http.StatusOK, "User "+username+" Created")
+	return c.String(http.StatusOK, "User "+username+" created")
 }
 
 func login(c echo.Context) error {

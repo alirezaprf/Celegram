@@ -6,17 +6,20 @@ import { RiContactsBookFill } from "react-icons/ri";
 import { CiLogout } from "react-icons/ci";
 import { useOutletContext } from "../OutletContext";
 import NewContactDialogue from "./AddContactDialogue";
-import * as api from "../ApisHandler"
+import ProfileDialog from "./ProfileDialog";
+import * as api from "../ApisHandler";
 
 const ChooseBar = ({ menu, setMenu }) => {
 	const [isDialogueOpen, setIsDialogueOpen] = useState(false);
+	const [isProfileOpen, setIsProfileOpen] = useState(false); // State for profile dialog
 	const { setIsLoggedIn } = useOutletContext();
 	const handleButtonClick = (name) => {
 		if (name === "new_contact") {
 			setIsDialogueOpen(true);
 		} else if (name === "profile") {
+			setIsProfileOpen(true); // Open profile dialog when profile button is clicked
 		} else if (name === "logout") {
-			api.logOut()
+			api.logOut();
 			setIsLoggedIn(false);
 		} else {
 			setMenu(name);
@@ -25,6 +28,10 @@ const ChooseBar = ({ menu, setMenu }) => {
 
 	const handleCloseDialogue = () => {
 		setIsDialogueOpen(false);
+	};
+
+	const handleCloseProfile = () => {
+		setIsProfileOpen(false); // Close profile dialog
 	};
 
 	return (
@@ -75,6 +82,13 @@ const ChooseBar = ({ menu, setMenu }) => {
 						console.log("Submitting new contact data:", data);
 						// You can perform API call here to submit new contact data
 					}}
+				/>
+			)}
+
+			{isProfileOpen && (
+				<ProfileDialog
+					onClose={handleCloseProfile}
+					/* Add any props you need to pass to ProfileDialog */
 				/>
 			)}
 		</div>
