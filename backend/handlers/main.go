@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"fmt"
+	"log"
 
 	"github.com/gorilla/websocket"
 	"github.com/labstack/echo/v4"
@@ -13,19 +13,20 @@ var upgrader2 = websocket.Upgrader{
 	WriteBufferSize: 1024,
 }
 
-func ServerStart() {
+func newRouter() *echo.Echo {
 	r := echo.New()
+	r.Use(middleware.BodyLimit("4M"))
 
-	// Add CORS middleware to allow requests from all origins
+	// Local React development server.
 	r.Use(middleware.CORSWithConfig(middleware.CORSConfig{
-		AllowOrigins: []string{"*"},
+		AllowOrigins: []string{"http://localhost:3000", "http://127.0.0.1:3000"},
 		AllowHeaders: []string{
 			echo.HeaderOrigin,
 			echo.HeaderContentType,
 			echo.HeaderAccept,
 			echo.HeaderAuthorization, // Include Authorization header
 		},
-		AllowMethods: []string{echo.GET, echo.PUT, echo.POST, echo.DELETE}, // Adjust allowed methods as needed
+		AllowMethods: []string{echo.GET, echo.PUT, echo.POST, echo.PATCH, echo.DELETE}, // Adjust allowed methods as needed
 	}))
 
 	router := r.Group("/api/v1")
@@ -42,6 +43,7 @@ func ServerStart() {
 			return err
 		}
 		defer ws.Close()
+		ws.SetReadLimit(65536)
 
 		// Handle the WebSocket connection here
 		for {
@@ -50,9 +52,6 @@ func ServerStart() {
 			if err != nil {
 				return err
 			}
-
-			// Print the received message
-			fmt.Printf("Received message: %s\n", string(p))
 
 			// Write message back to the client
 			err = ws.WriteMessage(messageType, p)
@@ -63,6 +62,9 @@ func ServerStart() {
 
 	})
 
-	// router.Run("localhost:8080")
-	r.Start("0.0.0.0:1323")
+	return r
+}
+
+func ServerStart() {
+	log.Fatal(newRouter().Start("127.0.0.1:1323"))
 }

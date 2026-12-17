@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import * as api from "../ApisHandler";
 
 const SignUpPage = () => {
+  const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -35,10 +36,8 @@ const SignUpPage = () => {
       };
 
       // Call the register API function
-      await api.register(userData);
-
-      // If successful, navigate to login page or show success message
-      console.log('Registration successful');
+      if (await api.register(userData)) navigate('/login');
+      else setError('Registration failed. Check your username, phone and image.');
     } catch (error) {
       console.error('Registration error:', error);
       setError('Registration failed. Please try again.');

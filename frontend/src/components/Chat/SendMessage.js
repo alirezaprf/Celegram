@@ -4,17 +4,17 @@ import { FaPaperPlane } from "react-icons/fa";
 const SendMessageButton = (to_user, setUserMessages) => {
 
 	const input = document.getElementById("MessageBar")
-	const message = input.value;
+	const message = input.value.trim();
+	if (!to_user || !message) return;
 	
 	setUserMessages((arr) => {
 		const new_message = {
-			id: 1234,message: message + ' ' + to_user.name ,isMyMessage: true,
+			id: 1234,message ,isMyMessage: true,
 			senderName: "You",time: "10:00 AM",}
 
 		return [...arr , new_message ]
 	})
 	input.value = "" ;
-	console.log(message, to_user);
 };
 
 const SendMessage = ({ current_user, setUserMessages }) => {

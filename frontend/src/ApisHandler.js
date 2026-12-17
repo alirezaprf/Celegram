@@ -7,33 +7,31 @@ const chats = [
 	{ photoUrl: "profile.svg", name: "Alice Smith", latestMessage: "Hey there!" },
 	{
 		photoUrl: "profile.svg",
-		name: "hasan kachal",
+		name: "Mina",
 		latestMessage: "Hey there!",
 	},
-	{ photoUrl: "profile.svg", name: "ali rezaaa", latestMessage: "Hey there!" },
-	{ photoUrl: "profile.svg", name: "user bad", latestMessage: "Hey there!" },
+	{ photoUrl: "profile.svg", name: "Alex", latestMessage: "Hey there!" },
+	{ photoUrl: "profile.svg", name: "Nora", latestMessage: "Hey there!" },
 	// Add more dummy data as needed
 ];
 
 const contacts = [
 	{ photoUrl: "", name: "Contact ", latestMessage: "Hello, how are you?" },
-	{ photoUrl: "", name: "Contanct 2 ", latestMessage: "sdsd!" },
+	{ photoUrl: "", name: "Contact 2", latestMessage: "See you soon!" },
 	// Add more dummy data as needed
 ];
 
 export function getUserChats() {
-	console.log("get chats");
 	return chats;
 }
 
 export function getUserContacts() {
-	console.log("get contacts");
 	return contacts;
 }
 
 function setTokenCookie(token) {
 	const expirationDate = new Date(); // You can set an expiration date if needed
-	expirationDate.setHours(expirationDate.getHours() + 24); // Example: Expires in 1 hour
+	expirationDate.setHours(expirationDate.getHours() + 24); // Matches the 24-hour session
 
 	document.cookie = `Bearer=${token}; expires=${expirationDate.toUTCString()}; path=/`;
 }
@@ -55,10 +53,7 @@ export async function login(username, password) {
 			const token = data.token;
 
 			// Set the JWT token to Auth Bearer cookie
-			// document.cookie = `Bearer=${token}; Secure; HttpOnly; SameSite=Strict`;
 			setTokenCookie(token);
-			console.log("token :", token);
-			console.log("cookie :", document.cookie);
 
 			// Set security flags (example)
 			localStorage.setItem("isLoggedIn", true);
@@ -131,7 +126,6 @@ export async function register(userData) {
 		});
 
 		if (response.ok) {
-			console.log("Registration successful");
 			return true;
 		} else {
 			throw new Error("Registration failed");
@@ -160,6 +154,12 @@ export async function getUser() {
 	}
 }
 
-export async function updateUser(){
-	
+export async function updateUser({ first_name, last_name, bio }) {
+	const response = await fetch(base_url + "users/", {
+		method: "PATCH",
+		headers: { ...getAuthHeader(), "Content-Type": "application/json" },
+		body: JSON.stringify({ first_name, last_name, bio }),
+	});
+	if (!response.ok) throw new Error("Profile update failed");
+	return response.json();
 }

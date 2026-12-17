@@ -95,7 +95,9 @@ func updateUser(c echo.Context) error {
 	user.Bio = updateData.Bio
 
 	// Save the updated user
-	db.DB().Save(&user)
+	if err := db.DB().Save(&user).Error; err != nil {
+		return c.NoContent(http.StatusInternalServerError)
+	}
 
 	return c.JSON(http.StatusOK, user)
 }

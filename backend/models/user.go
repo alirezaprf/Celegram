@@ -16,8 +16,8 @@ type User struct {
 	Bio       string `json:"bio"`
 }
 
-// BeforeSave is a GORM hook that is called before saving a record.
-func (u *User) BeforeSave(tx *gorm.DB) (err error) {
+// Profile edits must preserve the existing password hash.
+func (u *User) BeforeCreate(tx *gorm.DB) (err error) {
 	// Hash the password before saving
 	cost := bcrypt.DefaultCost + 5 // 15
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(u.Password), cost)

@@ -43,8 +43,9 @@ func createChat(c echo.Context) error {
 }
 
 func getChats(c echo.Context) error {
+	uid, _ := getUserIDFromContext(c)
 	var chats []models.Chat
-	if err := db.DB().Find(&chats).Error; err != nil {
+	if err := db.DB().Where("user_a = ? OR user_b = ?", uid, uid).Find(&chats).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to get chats"})
 	}
 
@@ -52,10 +53,11 @@ func getChats(c echo.Context) error {
 }
 
 func getChat(c echo.Context) error {
+	uid, _ := getUserIDFromContext(c)
 	chatID := getChatIDFromParams(c)
 	var chat models.Chat
 
-	if err := db.DB().First(&chat, chatID).Error; err != nil {
+	if err := db.DB().Where("user_a = ? OR user_b = ?", uid, uid).First(&chat, chatID).Error; err != nil {
 		return c.JSON(http.StatusNotFound, map[string]string{"error": "Chat not found"})
 	}
 
@@ -63,10 +65,11 @@ func getChat(c echo.Context) error {
 }
 
 func deleteChat(c echo.Context) error {
+	uid, _ := getUserIDFromContext(c)
 	chatID := getChatIDFromParams(c)
 
 	// Delete the chat
-	if err := db.DB().Delete(&models.Chat{}, chatID).Error; err != nil {
+	if err := db.DB().Where("user_a = ? OR user_b = ?", uid, uid).Delete(&models.Chat{}, chatID).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to delete chat"})
 	}
 
@@ -74,11 +77,12 @@ func deleteChat(c echo.Context) error {
 }
 
 func deleteMessage(c echo.Context) error {
+	uid, _ := getUserIDFromContext(c)
 	chatID := getChatIDFromParams(c)
 	messageID := getMessageIDFromParams(c)
 
 	// Delete the message
-	if err := db.DB().Where("chat_id = ? AND id = ?", chatID, messageID).Delete(&models.Message{}).Error; err != nil {
+	if err := db.DB().Where("chat_id = ? AND id = ? AND sender = ?", chatID, messageID, uid).Delete(&models.Message{}).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to delete message"})
 	}
 

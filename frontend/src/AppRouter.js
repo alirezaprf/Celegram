@@ -12,7 +12,6 @@ const AppRouter = () => {
 
 	useEffect(() => {
 		const checkTokenValidity = async () => {
-			console.log("!! TOKEN CHECK !!");
 			try {
 				// Perform API call to check token validity
 				const response = await api.checkToken();
@@ -28,7 +27,7 @@ const AppRouter = () => {
 		};
 
 		checkTokenValidity();
-	}, []);
+	}, [setIsLoggedIn]);
 
 	if (loading) {
 		return <div>Loading...</div>;

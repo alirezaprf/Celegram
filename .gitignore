@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql
+*.dump
+/backend/Celegram
+/backend/Celegram.exe
+/frontend/public/*.jpg
+/frontend/public/*.jpeg
+/frontend/public/*.png
+!/frontend/public/logo192.png
+!/frontend/public/logo512.png
+node_modules/
+build/
+*.log

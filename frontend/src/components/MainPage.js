@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import LeftSide from './LeftSide';
 import ChatPage from './Chat/ChatPage';
 

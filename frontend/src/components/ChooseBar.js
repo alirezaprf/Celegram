@@ -79,7 +79,6 @@ const ChooseBar = ({ menu, setMenu }) => {
 				<NewContactDialogue
 					onClose={handleCloseDialogue}
 					onSubmit={(data) => {
-						console.log("Submitting new contact data:", data);
 						// You can perform API call here to submit new contact data
 					}}
 				/>

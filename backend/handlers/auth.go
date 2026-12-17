@@ -66,11 +66,11 @@ func register(c echo.Context) error {
 	if err != nil {
 		return err
 	}
-	defer dst.Close()
-
-	// Copy
-	if _, err = io.Copy(dst, src); err != nil {
-		return err
+	_, err = io.Copy(dst, src)
+	closeErr := dst.Close()
+	if err != nil || closeErr != nil {
+		os.Remove(dst.Name())
+		return c.NoContent(http.StatusInternalServerError)
 	}
 
 	err = db.RegisterUser(&models.User{
@@ -83,7 +83,7 @@ func register(c echo.Context) error {
 		Image:     filename,
 	})
 	if err != nil {
-		fmt.Println(err.Error())
+		os.Remove(dst.Name())
 		return c.String(http.StatusConflict, "User already exists")
 	}
 	return c.String(http.StatusOK, "User "+username+" created")

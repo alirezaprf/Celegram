@@ -1,9 +1,9 @@
 package db
 
 import (
-	"os"
 	"Celegram/models"
 	"fmt"
+	"os"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -22,11 +22,11 @@ func Init() {
 	if db_err != nil {
 		panic("failed to connect database")
 	}
-	fmt.Println("DB Connected Succesfuly")
+	fmt.Println("Connected to PostgreSQL")
 	err := db.AutoMigrate(&models.User{}, &models.Contact{}, &models.Group{}, &models.Channel{}, &models.Chat{}, &models.Message{})
 
 	if err != nil {
-		fmt.Println("Basket Migration Failed")
+		fmt.Println("Database migration failed")
 		panic(err.Error())
 	}
 

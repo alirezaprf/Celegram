@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProfileBar from "./ProfileBar";
 import ChatsHistory from "./ChatsHistory";
 import SendMessage from "./SendMessage";
@@ -64,9 +64,8 @@ const get_data = (selectedItem) => {
 
 const ChatPage = () => {
 	// const [selectedItem, setSelectedItem] = useOutletContext();
-	const { selectedItem, setSelectedItem } = useOutletContext();
+	const { selectedItem } = useOutletContext();
 	const [userMessages, setUserMessages] = useState([]);
-	let chatData = [];
 	useEffect(() => {
 		setUserMessages(get_data(selectedItem));
 	}, [selectedItem]);
